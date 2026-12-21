@@ -1,0 +1,1625 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Course Registration · Data Structure Evaluation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+      :root {
+        --bg: #f4f6fb;
+        --panel: #ffffff;
+        --ink: #0f172a;
+        --muted: #64748b;
+        --line: #e2e8f0;
+        --brand: #1e3a8a;
+        --brand-2: #0f766e;
+        --ok: #15803d;
+        --warn: #b45309;
+        --ll: #dc2626;
+        --sv: #2563eb;
+        --hs: #16a34a;
+        --r: 14px;
+        --shadow:
+          0 1px 2px rgba(15, 23, 42, 0.05), 0 6px 18px rgba(15, 23, 42, 0.06);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      body {
+        font-family:
+          Inter,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 15px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      .mono {
+        font-family: "JetBrains Mono", Consolas, monospace;
+      }
+      header.hero {
+        background: linear-gradient(
+          120deg,
+          var(--brand) 0%,
+          var(--brand-2) 100%
+        );
+        color: #fff;
+        padding: 28px 40px 76px;
+      }
+      .hero-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .hero h1 {
+        margin: 0;
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .hero p {
+        margin: 6px 0 0;
+        opacity: 0.88;
+        font-size: 14px;
+      }
+      .badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        margin: 2px 0 2px 6px;
+      }
+      .tabs {
+        max-width: 1200px;
+        margin: -48px auto 0;
+        padding: 0 24px;
+        position: relative;
+      }
+      .tabbar {
+        display: inline-flex;
+        gap: 4px;
+        flex-wrap: wrap;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        padding: 6px;
+      }
+      .tab-btn {
+        font: inherit;
+        font-weight: 600;
+        color: var(--muted);
+        background: transparent;
+        border: 0;
+        padding: 10px 16px;
+        border-radius: 9px;
+        cursor: pointer;
+      }
+      .tab-btn:hover {
+        color: var(--ink);
+      }
+      .tab-btn.active {
+        background: var(--brand);
+        color: #fff;
+      }
+      main {
+        max-width: 1200px;
+        margin: 24px auto 48px;
+        padding: 0 24px;
+      }
+      .tab {
+        display: none;
+      }
+      .tab.active {
+        display: block;
+      }
+      .grid {
+        display: grid;
+        gap: 20px;
+      }
+      .g2 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .g3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .g4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      @media (max-width: 900px) {
+        .g2,
+        .g3,
+        .g4 {
+          grid-template-columns: 1fr;
+        }
+      }
+      .mt {
+        margin-top: 20px;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+        box-shadow: var(--shadow);
+        padding: 20px 22px;
+      }
+      .card h2 {
+        font-size: 16px;
+        margin: 0 0 4px;
+        font-weight: 700;
+      }
+      .sub {
+        color: var(--muted);
+        font-size: 13px;
+        margin: 0 0 14px;
+      }
+      .note {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 0;
+      }
+      .kpi .label {
+        font-size: 12px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-weight: 600;
+      }
+      .kpi .value {
+        font-size: 28px;
+        font-weight: 700;
+        margin-top: 4px;
+      }
+      .kpi .detail {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: flex-end;
+      }
+      .between {
+        justify-content: space-between;
+      }
+      label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      input,
+      select {
+        font: inherit;
+        padding: 9px 12px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: #fff;
+        color: var(--ink);
+        min-width: 0;
+      }
+      input:focus,
+      select:focus {
+        outline: 2px solid #93c5fd;
+        border-color: #60a5fa;
+      }
+      .btn {
+        font: inherit;
+        font-weight: 600;
+        padding: 10px 16px;
+        border-radius: 9px;
+        border: 1px solid var(--brand);
+        cursor: pointer;
+        background: var(--brand);
+        color: #fff;
+      }
+      .btn:hover {
+        filter: brightness(1.08);
+      }
+      .btn.ghost {
+        background: #fff;
+        color: var(--brand);
+        border-color: var(--line);
+      }
+      .btn.ghost:hover {
+        background: #f8fafc;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      th {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+        font-weight: 600;
+      }
+      td {
+        padding: 11px 12px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: middle;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      .num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+        flex: none;
+      }
+      .pill {
+        display: inline-block;
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .pill.true {
+        background: #dcfce7;
+        color: #166534;
+      }
+      .pill.false {
+        background: #fee2e2;
+        color: #991b1b;
+      }
+      .pill.skip {
+        background: #fef3c7;
+        color: #92400e;
+      }
+      .chart-box {
+        position: relative;
+        height: 320px;
+      }
+      .drop {
+        border: 2px dashed #cbd5e1;
+        border-radius: 12px;
+        padding: 14px 16px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+        cursor: pointer;
+        background: #fbfdff;
+      }
+      .drop.over {
+        border-color: #60a5fa;
+        background: #eff6ff;
+      }
+      .log {
+        font-family: "JetBrains Mono", Consolas, monospace;
+        font-size: 12.5px;
+        max-height: 220px;
+        overflow: auto;
+        background: #0f172a;
+        color: #e2e8f0;
+        border-radius: 10px;
+        padding: 12px 14px;
+      }
+      .log div {
+        padding: 2px 0;
+        white-space: pre;
+      }
+      .bar {
+        height: 8px;
+        border-radius: 99px;
+        background: #e2e8f0;
+        overflow: hidden;
+        margin-top: 10px;
+      }
+      .bar > span {
+        display: block;
+        height: 100%;
+        border-radius: 99px;
+        background: var(--brand);
+      }
+      .winner {
+        outline: 2px solid var(--ok);
+        outline-offset: -1px;
+      }
+      .score-big {
+        font-size: 28px;
+        font-weight: 700;
+        margin-top: 6px;
+      }
+      input.score {
+        width: 76px;
+        text-align: center;
+      }
+      .about ul {
+        margin: 6px 0 0 18px;
+        padding: 0;
+      }
+      .about li {
+        margin: 4px 0;
+      }
+      footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 12px;
+        padding: 0 0 32px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-inner">
+        <div>
+          <h1>Campus Course Registration: Data Structure Evaluation</h1>
+          <p>
+            BSSE F25 · Data Structures &amp; Algorithms · Project 11 · IIUI-ISB
+          </p>
+        </div>
+        <div>
+          <span class="badge">M Bilal Waheed (015450)</span>
+          <span class="badge">M Anas (015452)</span>
+          <span class="badge">Instructor: Shakeel Ahmad</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <div class="tabbar" role="tablist">
+        <button class="tab-btn active" data-tab="console" role="tab">
+          Registration Console
+        </button>
+        <button class="tab-btn" data-tab="bench" role="tab">
+          Benchmark Results
+        </button>
+        <button class="tab-btn" data-tab="decision" role="tab">
+          Decision Matrix
+        </button>
+        <button class="tab-btn" data-tab="about" role="tab">About</button>
+      </div>
+    </div>
+
+    <main>
+      <!-- ============ TAB 1: REGISTRATION CONSOLE ============ -->
+      <section class="tab active" id="tab-console">
+        <div class="grid g2">
+          <div class="card">
+            <h2>Run an operation</h2>
+            <p class="sub">
+              Each command runs on all three structures with identical input.
+            </p>
+            <div class="row">
+              <div>
+                <label for="op">Operation</label>
+                <select id="op">
+                  <option value="enroll">Enroll</option>
+                  <option value="drop">Drop</option>
+                  <option value="has">Check membership</option>
+                </select>
+              </div>
+              <div>
+                <label for="sid">Student ID</label>
+                <input
+                  id="sid"
+                  type="number"
+                  min="0"
+                  value="1001"
+                  style="width: 140px"
+                />
+              </div>
+              <div>
+                <label for="cid">Course ID</label>
+                <input
+                  id="cid"
+                  type="number"
+                  min="0"
+                  value="501"
+                  style="width: 140px"
+                />
+              </div>
+              <button class="btn" id="runOp">Run</button>
+            </div>
+            <p class="note" style="margin-top: 14px">
+              Key =
+              <span class="mono">(studentID &lt;&lt; 32) | courseID</span>, the
+              same 64-bit packing used in
+              <span class="mono">Registration.h</span>.
+            </p>
+          </div>
+
+          <div class="card">
+            <h2>Peak enrollment simulation</h2>
+            <p class="sub">
+              Inserts N random registrations into fresh structures, looks them
+              all up, then drops them all.
+            </p>
+            <div class="row">
+              <div>
+                <label for="peakN">N (1 to 5,000)</label>
+                <input
+                  id="peakN"
+                  type="number"
+                  min="1"
+                  max="5000"
+                  step="100"
+                  value="1000"
+                  style="width: 170px"
+                />
+              </div>
+              <button class="btn" id="runPeak">Simulate</button>
+              <button class="btn ghost" id="resetAll">Reset live data</button>
+            </div>
+            <div id="peakOut" style="margin-top: 16px"></div>
+          </div>
+        </div>
+
+        <div class="card mt">
+          <h2>Last operation</h2>
+          <p class="sub">
+            Result, comparisons/probes, and wall time per structure.
+          </p>
+          <div id="opTable">
+            <p class="note">Run an operation to see results.</p>
+          </div>
+        </div>
+
+        <div class="grid g3 mt" id="stateCards"></div>
+
+        <div class="card mt">
+          <h2>Activity log</h2>
+          <p class="sub">
+            Most recent first. Times use the browser clock; C++
+            <span class="mono">steady_clock</span> gives higher precision.
+          </p>
+          <div class="log" id="log"><div>&gt; ready</div></div>
+        </div>
+      </section>
+
+      <!-- ============ TAB 2: BENCHMARK RESULTS ============ -->
+      <section class="tab" id="tab-bench">
+        <div class="card">
+          <div class="row between">
+            <div>
+              <h2>Experiment results</h2>
+              <p class="sub" id="dataInfo">
+                Loading embedded Windows 10 laptop benchmark data…
+              </p>
+            </div>
+            <div style="min-width: 300px">
+              <div class="drop" id="drop">
+                Drop <span class="mono">benchmark_results.csv</span> here, or
+                click to load a different run
+                <input type="file" id="csvFile" accept=".csv" hidden />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid g4 mt" id="kpis"></div>
+
+        <div class="grid g2 mt">
+          <div class="card">
+            <h2>Execution time vs. N</h2>
+            <p class="sub">
+              Random pattern · mean of 5 trials · logarithmic scale
+            </p>
+            <div class="chart-box"><canvas id="cTime"></canvas></div>
+          </div>
+          <div class="card">
+            <h2>Estimated memory vs. N</h2>
+            <p class="sub">Random pattern · analytical estimate in KB</p>
+            <div class="chart-box"><canvas id="cMem"></canvas></div>
+          </div>
+        </div>
+
+        <div class="card mt">
+          <h2>Special cases at N = 10,000</h2>
+          <p class="sub">Mean execution time (ms) by input pattern</p>
+          <div class="chart-box"><canvas id="cSpecial"></canvas></div>
+        </div>
+
+        <div class="card mt">
+          <div class="row between" style="margin-bottom: 12px">
+            <div>
+              <h2>Full summary</h2>
+              <p class="sub">
+                Mean, median, and sample standard deviation over 5 trials
+              </p>
+            </div>
+            <div class="row">
+              <div>
+                <label for="fP">Pattern</label
+                ><select id="fP"></select>
+              </div>
+              <div>
+                <label for="fN">N</label
+                ><select id="fN"></select>
+              </div>
+            </div>
+          </div>
+          <div style="overflow: auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>Structure</th>
+                  <th class="num">N</th>
+                  <th>Pattern</th>
+                  <th class="num">Mean (ms)</th>
+                  <th class="num">Median (ms)</th>
+                  <th class="num">SD (ms)</th>
+                  <th class="num">Memory (KB)</th>
+                  <th class="num">Operations</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="sumBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TAB 3: DECISION MATRIX ============ -->
+      <section class="tab" id="tab-decision">
+        <div class="card">
+          <div class="row between" style="margin-bottom: 12px">
+            <div>
+              <h2>Weighted decision matrix</h2>
+              <p class="sub">
+                Rate each criterion from 1 (poor) to 5 (excellent). Weighted
+                score = &sum;(weight &times; rating) / 5 (max 1.00).
+              </p>
+            </div>
+            <div class="row">
+              <button class="btn ghost" id="autoFill">
+                Suggest execution &amp; memory scores from data
+              </button>
+              <button class="btn ghost" id="resetDec">
+                Reset to report defaults
+              </button>
+            </div>
+          </div>
+          <div style="overflow: auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>Criterion</th>
+                  <th>Basis</th>
+                  <th class="num">Weight</th>
+                  <th class="num">Linked List</th>
+                  <th class="num">Sorted Vector</th>
+                  <th class="num">Hash Set</th>
+                </tr>
+              </thead>
+              <tbody id="decBody"></tbody>
+              <tfoot id="decFoot"></tfoot>
+            </table>
+          </div>
+          <p class="note" style="margin-top: 12px">
+            Formula matches Assignment 04 &amp;
+            <span class="mono">Project11_Report.pdf</span>:
+            <span class="mono">sum(weight * rating) / 5</span>, giving a maximum
+            score of <strong>1.00</strong>. Defaults yield Linked List =
+            <strong>0.40</strong>, Sorted Vector = <strong>0.66</strong>, Hash
+            Set = <strong>0.74</strong>.
+          </p>
+        </div>
+        <div class="grid g3 mt" id="decCards"></div>
+      </section>
+
+      <!-- ============ TAB 4: ABOUT ============ -->
+      <section class="tab about" id="tab-about">
+        <div class="grid g2">
+          <div class="card">
+            <h2>Architecture</h2>
+            <p class="sub">
+              Three interchangeable structures behind one interface.
+            </p>
+            <ul>
+              <li>
+                <b>Registration.h</b>: 64-bit key packing and
+                <span class="mono">IRegistrationSystem</span> interface
+              </li>
+              <li>
+                <b>LinkedListRegistry.h</b>: Approach A, singly linked list
+              </li>
+              <li>
+                <b>SortedVectorRegistry.h</b>: Approach B, sorted vector with
+                <span class="mono">std::lower_bound</span>
+              </li>
+              <li>
+                <b>HashSetRegistry.h</b>: Approach C, chained hash set with
+                dynamic rehashing (LF &le; 0.75)
+              </li>
+              <li>
+                <b>BenchmarkEngine.h</b>: seeded workloads, correctness
+                assertions, timing, CSV export
+              </li>
+              <li><b>main.cpp</b>: four-option CLI menu</li>
+              <li>
+                <b>plot_charts.py</b>: publication-quality PNG charts at 300 DPI
+              </li>
+            </ul>
+          </div>
+          <div class="card">
+            <h2>Theoretical complexity</h2>
+            <p class="sub">
+              n = registrations stored. Hash table keeps load factor at or below
+              0.75.
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Structure</th>
+                  <th>Lookup</th>
+                  <th>Insert</th>
+                  <th>Delete</th>
+                  <th>Memory</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Linked List</td>
+                  <td>O(n)</td>
+                  <td>O(n)*</td>
+                  <td>O(n)</td>
+                  <td>O(n)</td>
+                </tr>
+                <tr>
+                  <td>Sorted Vector</td>
+                  <td>O(log n)</td>
+                  <td>O(n)</td>
+                  <td>O(n)</td>
+                  <td>O(n)</td>
+                </tr>
+                <tr>
+                  <td>Hash Set</td>
+                  <td>O(1) avg</td>
+                  <td>O(1) avg</td>
+                  <td>O(1) avg</td>
+                  <td>O(n)</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="note" style="margin-top: 10px">
+              *Insert is O(n) due to the duplicate scan before the O(1) head
+              insert.
+            </p>
+          </div>
+        </div>
+        <div class="card mt">
+          <h2>Memory formulas (64-bit build)</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Structure</th>
+                <th>Formula</th>
+                <th>Per element</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Linked List</td>
+                <td class="mono">count &times; sizeof(Node)</td>
+                <td>16 bytes</td>
+              </tr>
+              <tr>
+                <td>Sorted Vector</td>
+                <td class="mono">capacity &times; sizeof(uint64_t)</td>
+                <td>8 bytes</td>
+              </tr>
+              <tr>
+                <td>Hash Set</td>
+                <td class="mono">
+                  buckets &times; sizeof(Node*) + count &times; sizeof(Node)
+                </td>
+                <td>8 bytes per bucket + 16 bytes per node</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="note" style="margin-top: 10px">
+            Dashboard Sorted Vector live memory uses array length instead of
+            capacity, since JavaScript does not expose vector capacity. The C++
+            benchmark values are authoritative.
+          </p>
+        </div>
+        <div class="card mt">
+          <h2>Notes</h2>
+          <ul class="note" style="font-size: 14px; color: var(--ink)">
+            <li>
+              Embedded benchmark data matches the Windows 10 laptop run in
+              <span class="mono">Project11_Report.pdf</span> (5 trials,
+              <span class="mono">g++ 6.3.0</span> MinGW,
+              <span class="mono">-std=c++17 -O2</span>).
+            </li>
+            <li>
+              You can drag and drop any other
+              <span class="mono">benchmark_results.csv</span> onto the Benchmark
+              Results tab to update charts and tables live.
+            </li>
+            <li>
+              Decision Matrix uses
+              <span class="mono">sum(weight &times; rating) / 5</span> (max
+              1.00) with report-verified default ratings.
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Project 11 · Campus Course Registration · Data Structure Evaluation ·
+      IIUI-ISB
+    </footer>
+
+    <script>
+      /* ============================================================
+   1. Embedded Windows 10 Laptop Summary Data (Project11_Report.pdf)
+   ============================================================ */
+      const EMBEDDED_CSV = [
+        "record_type,structure,n,pattern,trial,time_ms,mean_ms,median_ms,stddev_ms,memory_bytes,operations,status",
+        // Small (N=100)
+        "summary,LinkedList,100,Random,,,0.000,0.000,0.000,1600,15050,OK",
+        "summary,SortedVector,100,Random,,,0.000,0.000,0.000,1024,1744,OK",
+        "summary,HashSet,100,Random,,,0.000,0.000,0.000,3648,272,OK",
+        "summary,LinkedList,100,Sorted,,,0.000,0.000,0.000,1600,15050,OK",
+        "summary,SortedVector,100,Sorted,,,0.000,0.000,0.000,1024,1734,OK",
+        "summary,HashSet,100,Sorted,,,0.000,0.000,0.000,3648,278,OK",
+        "summary,LinkedList,100,ReverseSorted,,,0.000,0.000,0.000,1600,15050,OK",
+        "summary,SortedVector,100,ReverseSorted,,,0.000,0.000,0.000,1024,1770,OK",
+        "summary,HashSet,100,ReverseSorted,,,0.000,0.000,0.000,3648,274,OK",
+        "summary,LinkedList,100,CollisionHeavy,,,0.000,0.000,0.000,1600,15050,OK",
+        "summary,SortedVector,100,CollisionHeavy,,,0.000,0.000,0.000,1024,1743,OK",
+        "summary,HashSet,100,CollisionHeavy,,,0.000,0.000,0.000,3648,11348,OK",
+        "summary,LinkedList,100,RepeatedKeys,,,0.000,0.000,0.000,160,1160,OK",
+        "summary,SortedVector,100,RepeatedKeys,,,0.000,0.000,0.000,128,757,OK",
+        "summary,HashSet,100,RepeatedKeys,,,0.000,0.000,0.000,288,257,OK",
+        // Medium (N=1,000)
+        "summary,LinkedList,1000,Random,,,0.518,0.000,1.157,16000,1500500,OK",
+        "summary,SortedVector,1000,Random,,,0.484,0.000,0.664,8192,27172,OK",
+        "summary,HashSet,1000,Random,,,0.000,0.000,0.000,32384,2888,OK",
+        "summary,LinkedList,1000,Sorted,,,2.652,0.000,4.460,16000,1500500,OK",
+        "summary,SortedVector,1000,Sorted,,,0.000,0.000,0.000,8192,26952,OK",
+        "summary,HashSet,1000,Sorted,,,0.000,0.000,0.000,32384,2860,OK",
+        "summary,LinkedList,1000,ReverseSorted,,,4.929,2.005,6.683,16000,1500500,OK",
+        "summary,SortedVector,1000,ReverseSorted,,,0.000,0.000,0.000,8192,27440,OK",
+        "summary,HashSet,1000,ReverseSorted,,,0.262,0.000,0.586,32384,2910,OK",
+        "summary,LinkedList,1000,CollisionHeavy,,,2.874,0.000,6.426,16000,1500500,OK",
+        "summary,SortedVector,1000,CollisionHeavy,,,0.622,0.000,1.390,8192,27170,OK",
+        "summary,HashSet,1000,CollisionHeavy,,,2.193,0.000,3.030,32384,1264298,OK",
+        "summary,LinkedList,1000,RepeatedKeys,,,0.000,0.000,0.000,1600,111374,OK",
+        "summary,SortedVector,1000,RepeatedKeys,,,0.000,0.000,0.000,1024,15040,OK",
+        "summary,HashSet,1000,RepeatedKeys,,,0.000,0.000,0.000,3648,2486,OK",
+        // Large (N=10,000)
+        "summary,LinkedList,10000,Random,,,325.511,322.321,12.798,160000,150005000,OK",
+        "summary,SortedVector,10000,Random,,,22.418,24.589,3.221,131072,371659,OK",
+        "summary,HashSet,10000,Random,,,1.414,0.000,1.938,291072,30627,OK",
+        "summary,LinkedList,10000,Sorted,,,346.361,346.283,19.635,160000,150005000,OK",
+        "summary,SortedVector,10000,Sorted,,,7.080,5.434,5.403,131072,370880,OK",
+        "summary,HashSet,10000,Sorted,,,1.757,1.058,2.012,291072,30612,OK",
+        "summary,LinkedList,10000,ReverseSorted,,,342.569,332.306,22.761,160000,150005000,OK",
+        "summary,SortedVector,10000,ReverseSorted,,,22.893,22.126,3.098,131072,374974,OK",
+        "summary,HashSet,10000,ReverseSorted,,,0.489,0.000,0.670,291072,30646,OK",
+        "summary,LinkedList,10000,CollisionHeavy,,,356.720,360.777,15.825,160000,150005000,OK",
+        "summary,SortedVector,10000,CollisionHeavy,,,18.208,15.447,7.217,131072,371617,OK",
+        "summary,HashSet,10000,CollisionHeavy,,,306.401,310.924,13.079,291072,134903474,OK",
+        "summary,LinkedList,10000,RepeatedKeys,,,18.098,18.292,0.596,16000,11063729,OK",
+        "summary,SortedVector,10000,RepeatedKeys,,,1.150,0.000,1.921,8192,234245,OK",
+        "summary,HashSet,10000,RepeatedKeys,,,0.000,0.000,0.000,32384,25641,OK",
+        // Stress (N=100,000)
+        "summary,LinkedList,100000,Random,,,,,,0,0,SKIPPED",
+        "summary,SortedVector,100000,Random,,,1989.900,1951.337,91.423,1048576,4714392,OK",
+        "summary,HashSet,100000,Random,,,16.655,15.877,2.902,3697152,279938,OK",
+        "summary,LinkedList,100000,Sorted,,,,,,0,0,SKIPPED",
+        "summary,SortedVector,100000,Sorted,,,886.743,883.759,7.642,1048576,4706822,OK",
+        "summary,HashSet,100000,Sorted,,,18.621,16.981,3.898,3697152,279947,OK",
+        "summary,LinkedList,100000,ReverseSorted,,,,,,0,0,SKIPPED",
+        "summary,SortedVector,100000,ReverseSorted,,,3076.579,3061.738,27.030,1048576,4741286,OK",
+        "summary,HashSet,100000,ReverseSorted,,,19.668,17.526,4.728,3697152,279758,OK",
+        "summary,LinkedList,100000,CollisionHeavy,,,,,,0,0,SKIPPED",
+        "summary,SortedVector,100000,CollisionHeavy,,,1911.269,1914.408,14.476,1048576,4714361,OK",
+        "summary,HashSet,100000,CollisionHeavy,,,,,,0,0,SKIPPED",
+        "summary,LinkedList,100000,RepeatedKeys,,,,,,0,0,SKIPPED",
+        "summary,SortedVector,100000,RepeatedKeys,,,30.168,31.581,9.251,131072,3264900,OK",
+        "summary,HashSet,100000,RepeatedKeys,,,2.804,0.000,6.270,291069,268651,OK",
+      ].join("\n");
+
+      const META = {
+        LinkedList: { label: "Linked List", short: "A", color: "#dc2626" },
+        SortedVector: { label: "Sorted Vector", short: "B", color: "#2563eb" },
+        HashSet: { label: "Hash Set", short: "C", color: "#16a34a" },
+      };
+      const STRUCTS = ["LinkedList", "SortedVector", "HashSet"];
+
+      const $ = (s) => document.querySelector(s);
+      const $$ = (s) => Array.from(document.querySelectorAll(s));
+      const fmt = (n, d = 3) => (Number.isFinite(n) ? n.toFixed(d) : "—");
+      const fmtInt = (n) =>
+        Number.isFinite(n) ? Math.round(n).toLocaleString() : "—";
+
+      /* ============================================================
+   2. Tab Switching
+   ============================================================ */
+      $$(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          $$(".tab-btn").forEach((b) => b.classList.remove("active"));
+          $$(".tab").forEach((t) => t.classList.remove("active"));
+          btn.classList.add("active");
+          $("#tab-" + btn.dataset.tab).classList.add("active");
+        });
+      });
+
+      /* ============================================================
+   3. Live JS Data Structure Implementations (Console Tab)
+   ============================================================ */
+      function packKey(studentID, courseID) {
+        return (BigInt(studentID) << 32n) | (BigInt(courseID) & 0xffffffffn);
+      }
+
+      class LinkedListRegistry {
+        constructor() {
+          this.head = null;
+          this.count = 0;
+          this.ops = 0;
+        }
+        _resetOps() {
+          this.ops = 0;
+        }
+        isEnrolled(key) {
+          this._resetOps();
+          let cur = this.head;
+          while (cur) {
+            this.ops++;
+            if (cur.key === key) return true;
+            cur = cur.next;
+          }
+          return false;
+        }
+        enroll(key) {
+          this._resetOps();
+          let cur = this.head;
+          while (cur) {
+            this.ops++;
+            if (cur.key === key) return false;
+            cur = cur.next;
+          }
+          this.head = { key, next: this.head };
+          this.count++;
+          return true;
+        }
+        drop(key) {
+          this._resetOps();
+          let prev = null,
+            cur = this.head;
+          while (cur) {
+            this.ops++;
+            if (cur.key === key) {
+              if (prev) prev.next = cur.next;
+              else this.head = cur.next;
+              this.count--;
+              return true;
+            }
+            prev = cur;
+            cur = cur.next;
+          }
+          return false;
+        }
+        size() {
+          return this.count;
+        }
+        memoryBytes() {
+          return this.count * 16;
+        }
+        clear() {
+          this.head = null;
+          this.count = 0;
+        }
+      }
+
+      class SortedVectorRegistry {
+        constructor() {
+          this.arr = [];
+          this.ops = 0;
+        }
+        _resetOps() {
+          this.ops = 0;
+        }
+        _lowerBound(key) {
+          let lo = 0,
+            hi = this.arr.length;
+          while (lo < hi) {
+            this.ops++;
+            const mid = (lo + hi) >> 1;
+            if (this.arr[mid] < key) lo = mid + 1;
+            else hi = mid;
+          }
+          return lo;
+        }
+        isEnrolled(key) {
+          this._resetOps();
+          const idx = this._lowerBound(key);
+          return idx < this.arr.length && this.arr[idx] === key;
+        }
+        enroll(key) {
+          this._resetOps();
+          const idx = this._lowerBound(key);
+          if (idx < this.arr.length && this.arr[idx] === key) return false;
+          this.arr.splice(idx, 0, key);
+          this.ops += this.arr.length - idx;
+          return true;
+        }
+        drop(key) {
+          this._resetOps();
+          const idx = this._lowerBound(key);
+          if (idx >= this.arr.length || this.arr[idx] !== key) return false;
+          this.arr.splice(idx, 1);
+          this.ops += this.arr.length - idx;
+          return true;
+        }
+        size() {
+          return this.arr.length;
+        }
+        memoryBytes() {
+          return this.arr.length * 8;
+        }
+        clear() {
+          this.arr = [];
+        }
+      }
+
+      class HashSetRegistry {
+        constructor(initCap = 16) {
+          this.buckets = new Array(initCap).fill(null);
+          this.count = 0;
+          this.ops = 0;
+        }
+        _resetOps() {
+          this.ops = 0;
+        }
+        _hash(key) {
+          // Simple 64-bit mixing hash (splitmix64-inspired)
+          let x = key;
+          x = (x ^ (x >> 30n)) * 0xbf58476d1ce4e5b9n;
+          x &= 0xffffffffffffffffn;
+          x = (x ^ (x >> 27n)) * 0x94d049bb133111ebn;
+          x &= 0xffffffffffffffffn;
+          x = x ^ (x >> 31n);
+          return Number(x % BigInt(this.buckets.length));
+        }
+        _rehash(newCap) {
+          const old = this.buckets;
+          this.buckets = new Array(newCap).fill(null);
+          for (let head of old) {
+            while (head) {
+              const next = head.next;
+              const idx = this._hash(head.key);
+              head.next = this.buckets[idx];
+              this.buckets[idx] = head;
+              head = next;
+            }
+          }
+        }
+        isEnrolled(key) {
+          this._resetOps();
+          let cur = this.buckets[this._hash(key)];
+          while (cur) {
+            this.ops++;
+            if (cur.key === key) return true;
+            cur = cur.next;
+          }
+          return false;
+        }
+        enroll(key) {
+          this._resetOps();
+          if ((this.count + 1) / this.buckets.length > 0.75)
+            this._rehash(this.buckets.length * 2);
+          const idx = this._hash(key);
+          let cur = this.buckets[idx];
+          while (cur) {
+            this.ops++;
+            if (cur.key === key) return false;
+            cur = cur.next;
+          }
+          this.buckets[idx] = { key, next: this.buckets[idx] };
+          this.count++;
+          return true;
+        }
+        drop(key) {
+          this._resetOps();
+          const idx = this._hash(key);
+          let prev = null,
+            cur = this.buckets[idx];
+          while (cur) {
+            this.ops++;
+            if (cur.key === key) {
+              if (prev) prev.next = cur.next;
+              else this.buckets[idx] = cur.next;
+              this.count--;
+              return true;
+            }
+            prev = cur;
+            cur = cur.next;
+          }
+          return false;
+        }
+        size() {
+          return this.count;
+        }
+        memoryBytes() {
+          return this.buckets.length * 8 + this.count * 16;
+        }
+        clear() {
+          this.buckets = new Array(16).fill(null);
+          this.count = 0;
+        }
+      }
+
+      const live = {
+        LinkedList: new LinkedListRegistry(),
+        SortedVector: new SortedVectorRegistry(),
+        HashSet: new HashSetRegistry(),
+      };
+
+      function addLog(msg) {
+        const el = $("#log");
+        const row = document.createElement("div");
+        row.textContent = "> " + msg;
+        el.prepend(row);
+      }
+
+      function renderStateCards() {
+        const html = STRUCTS.map((k) => {
+          const m = META[k];
+          const s = live[k];
+          const extra =
+            k === "HashSet"
+              ? ` · Buckets: ${s.buckets.length} · LF: ${(s.size() / s.buckets.length).toFixed(2)}`
+              : "";
+          return `
+      <div class="card">
+        <div class="chip"><span class="dot" style="background:${m.color}"></span>${m.label} (${m.short})</div>
+        <div class="score-big">${fmtInt(s.size())}</div>
+        <p class="note">Stored registrations · Est. mem: ${(s.memoryBytes() / 1024).toFixed(2)} KB${extra}</p>
+      </div>`;
+        }).join("");
+        $("#stateCards").innerHTML = html;
+      }
+
+      $("#runOp").addEventListener("click", () => {
+        const op = $("#op").value;
+        const sid = Math.max(0, parseInt($("#sid").value, 10) || 0);
+        const cid = Math.max(0, parseInt($("#cid").value, 10) || 0);
+        const key = packKey(sid, cid);
+
+        const rows = STRUCTS.map((k) => {
+          const s = live[k];
+          const t0 = performance.now();
+          const res =
+            op === "enroll"
+              ? s.enroll(key)
+              : op === "drop"
+                ? s.drop(key)
+                : s.isEnrolled(key);
+          const ms = performance.now() - t0;
+          return { k, res, ops: s.ops, ms };
+        });
+
+        $("#opTable").innerHTML = `
+    <table>
+      <thead><tr><th>Structure</th><th>Result</th><th class="num">Operations</th><th class="num">Time (ms)</th></tr></thead>
+      <tbody>
+        ${rows
+          .map(
+            (r) => `
+          <tr>
+            <td><span class="chip"><span class="dot" style="background:${META[r.k].color}"></span>${META[r.k].label}</span></td>
+            <td><span class="pill ${r.res}">${r.res}</span></td>
+            <td class="num">${fmtInt(r.ops)}</td>
+            <td class="num">${r.ms.toFixed(4)}</td>
+          </tr>`,
+          )
+          .join("")}
+      </tbody>
+    </table>`;
+        addLog(
+          `${op}(${sid}, ${cid}) -> ${rows[0].res} | ops: LL=${rows[0].ops}, SV=${rows[1].ops}, HS=${rows[2].ops}`,
+        );
+        renderStateCards();
+      });
+
+      $("#runPeak").addEventListener("click", () => {
+        const n = Math.min(
+          5000,
+          Math.max(1, parseInt($("#peakN").value, 10) || 1000),
+        );
+        const keys = Array.from({ length: n }, (_, i) =>
+          packKey(10000 + i, 100 + (i % 50)),
+        );
+        const results = STRUCTS.map((k) => {
+          const s =
+            k === "LinkedList"
+              ? new LinkedListRegistry()
+              : k === "SortedVector"
+                ? new SortedVectorRegistry()
+                : new HashSetRegistry();
+          let totalOps = 0;
+          const t0 = performance.now();
+          for (const key of keys) {
+            s.enroll(key);
+            totalOps += s.ops;
+          }
+          for (const key of keys) {
+            s.isEnrolled(key);
+            totalOps += s.ops;
+          }
+          for (const key of keys) {
+            s.drop(key);
+            totalOps += s.ops;
+          }
+          const ms = performance.now() - t0;
+          return { k, ms, totalOps };
+        });
+
+        $("#peakOut").innerHTML = `
+    <table>
+      <thead><tr><th>Structure</th><th class="num">Total Ops</th><th class="num">Time (ms)</th></tr></thead>
+      <tbody>
+        ${results
+          .map(
+            (r) => `
+          <tr>
+            <td><span class="chip"><span class="dot" style="background:${META[r.k].color}"></span>${META[r.k].label}</span></td>
+            <td class="num">${fmtInt(r.totalOps)}</td>
+            <td class="num">${r.ms.toFixed(2)}</td>
+          </tr>`,
+          )
+          .join("")}
+      </tbody>
+    </table>`;
+        addLog(
+          `peakSimulation(N=${n}) | LL=${results[0].ms.toFixed(2)}ms, SV=${results[1].ms.toFixed(2)}ms, HS=${results[2].ms.toFixed(2)}ms`,
+        );
+      });
+
+      $("#resetAll").addEventListener("click", () => {
+        STRUCTS.forEach((k) => live[k].clear());
+        $("#opTable").innerHTML =
+          '<p class="note">Live structures cleared. Run an operation to see results.</p>';
+        $("#peakOut").innerHTML = "";
+        addLog("reset live structures");
+        renderStateCards();
+      });
+
+      renderStateCards();
+
+      /* ============================================================
+   4. CSV Parsing, KPI Cards, Charts & Summary Table
+   ============================================================ */
+      let summaryRows = [];
+      let charts = {};
+
+      function parseCSV(text) {
+        const lines = text.trim().split(/\r?\n/).filter(Boolean);
+        if (lines.length < 2) return [];
+        const head = lines[0].split(",").map((h) => h.trim());
+        const out = [];
+        for (let i = 1; i < lines.length; i++) {
+          const cols = lines[i].split(",");
+          const obj = {};
+          head.forEach((h, idx) => (obj[h] = (cols[idx] || "").trim()));
+          if (obj.record_type === "summary") {
+            out.push({
+              structure: obj.structure,
+              n: parseInt(obj.n, 10),
+              pattern: obj.pattern,
+              mean: obj.mean_ms === "" ? NaN : parseFloat(obj.mean_ms),
+              median: obj.median_ms === "" ? NaN : parseFloat(obj.median_ms),
+              sd: obj.stddev_ms === "" ? NaN : parseFloat(obj.stddev_ms),
+              memBytes:
+                obj.memory_bytes === "" ? NaN : parseFloat(obj.memory_bytes),
+              ops: obj.operations === "" ? NaN : parseFloat(obj.operations),
+              status: obj.status || "OK",
+            });
+          }
+        }
+        return out;
+      }
+
+      function findRow(struct, n, pattern) {
+        return summaryRows.find(
+          (r) => r.structure === struct && r.n === n && r.pattern === pattern,
+        );
+      }
+
+      function loadBenchmarkCSV(csvText, sourceLabel) {
+        summaryRows = parseCSV(csvText);
+        $("#dataInfo").textContent =
+          `${sourceLabel} · ${summaryRows.length} summary rows loaded`;
+
+        const hs100k = findRow("HashSet", 100000, "Random");
+        const sv100k = findRow("SortedVector", 100000, "Random");
+        const ll10k = findRow("LinkedList", 10000, "Random");
+        const hsCol = findRow("HashSet", 10000, "CollisionHeavy");
+        const speedup =
+          hs100k && sv100k && hs100k.mean > 0
+            ? (sv100k.mean / hs100k.mean).toFixed(1) + "×"
+            : "—";
+
+        $("#kpis").innerHTML = `
+    <div class="card kpi"><div class="label">Hash Set @ 100K</div><div class="value" style="color:var(--hs)">${hs100k ? fmt(hs100k.mean, 1) + " ms" : "—"}</div><div class="detail">Random pattern (mean)</div></div>
+    <div class="card kpi"><div class="label">Speedup vs Vector</div><div class="value" style="color:var(--brand)">${speedup}</div><div class="detail">At N = 100,000 Random</div></div>
+    <div class="card kpi"><div class="label">Linked List @ 10K</div><div class="value" style="color:var(--ll)">${ll10k ? fmt(ll10k.mean, 1) + " ms" : "—"}</div><div class="detail">Skipped at 100K (guard)</div></div>
+    <div class="card kpi"><div class="label">Collision-Heavy @ 10K</div><div class="value" style="color:var(--warn)">${hsCol ? fmt(hsCol.mean, 1) + " ms" : "—"}</div><div class="detail">Identity hash worst case</div></div>`;
+
+        renderCharts();
+        populateFilters();
+        renderSummaryTable();
+      }
+
+      function renderCharts() {
+        Object.values(charts).forEach((c) => c.destroy());
+        charts = {};
+
+        const sizes = [...new Set(summaryRows.map((r) => r.n))].sort(
+          (a, b) => a - b,
+        );
+        const labelsN = sizes.map((n) => n.toLocaleString());
+
+        // Chart 1: Execution time vs N (Random, log scale)
+        charts.time = new Chart($("#cTime"), {
+          type: "line",
+          data: {
+            labels: labelsN,
+            datasets: STRUCTS.map((s) => ({
+              label: META[s].label,
+              borderColor: META[s].color,
+              backgroundColor: META[s].color,
+              tension: 0.2,
+              spanGaps: false,
+              data: sizes.map((n) => {
+                const r = findRow(s, n, "Random");
+                return r && r.status === "OK" && r.mean > 0 ? r.mean : null;
+              }),
+            })),
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: {
+                type: "logarithmic",
+                title: { display: true, text: "Mean Time (ms, log scale)" },
+              },
+              x: { title: { display: true, text: "Input Size N" } },
+            },
+          },
+        });
+
+        // Chart 2: Estimated memory vs N (Random, KB)
+        charts.mem = new Chart($("#cMem"), {
+          type: "line",
+          data: {
+            labels: labelsN,
+            datasets: STRUCTS.map((s) => ({
+              label: META[s].label,
+              borderColor: META[s].color,
+              backgroundColor: META[s].color,
+              tension: 0.2,
+              data: sizes.map((n) => {
+                const r = findRow(s, n, "Random");
+                return r && r.status === "OK" && r.memBytes > 0
+                  ? +(r.memBytes / 1024).toFixed(2)
+                  : null;
+              }),
+            })),
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: {
+                beginAtZero: true,
+                title: { display: true, text: "Estimated Memory (KB)" },
+              },
+              x: { title: { display: true, text: "Input Size N" } },
+            },
+          },
+        });
+
+        // Chart 3: Special cases at N = 10,000
+        const patterns = [
+          "Random",
+          "Sorted",
+          "ReverseSorted",
+          "CollisionHeavy",
+          "RepeatedKeys",
+        ];
+        charts.special = new Chart($("#cSpecial"), {
+          type: "bar",
+          data: {
+            labels: patterns,
+            datasets: STRUCTS.map((s) => ({
+              label: META[s].label,
+              backgroundColor: META[s].color,
+              data: patterns.map((p) => {
+                const r = findRow(s, 10000, p);
+                return r && r.status === "OK" ? r.mean : 0;
+              }),
+            })),
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: {
+                beginAtZero: true,
+                title: { display: true, text: "Mean Time (ms)" },
+              },
+            },
+          },
+        });
+      }
+
+      function populateFilters() {
+        const pats = ["All", ...new Set(summaryRows.map((r) => r.pattern))];
+        const ns = [
+          "All",
+          ...new Set(summaryRows.map((r) => r.n)).sort((a, b) => a - b),
+        ];
+        $("#fP").innerHTML = pats
+          .map((p) => `<option value="${p}">${p}</option>`)
+          .join("");
+        $("#fN").innerHTML = ns
+          .map(
+            (n) =>
+              `<option value="${n}">${n === "All" ? "All" : Number(n).toLocaleString()}</option>`,
+          )
+          .join("");
+      }
+
+      function renderSummaryTable() {
+        const fp = $("#fP").value;
+        const fn = $("#fN").value;
+        const rows = summaryRows.filter(
+          (r) =>
+            (fp === "All" || r.pattern === fp) &&
+            (fn === "All" || String(r.n) === fn),
+        );
+        $("#sumBody").innerHTML = rows
+          .map((r) => {
+            const skip = r.status !== "OK";
+            return `
+      <tr>
+        <td><span class="chip"><span class="dot" style="background:${META[r.structure]?.color || "#64748b"}"></span>${META[r.structure]?.label || r.structure}</span></td>
+        <td class="num">${r.n.toLocaleString()}</td>
+        <td>${r.pattern}</td>
+        <td class="num">${skip ? "—" : fmt(r.mean, 3)}</td>
+        <td class="num">${skip ? "—" : fmt(r.median, 3)}</td>
+        <td class="num">${skip ? "—" : fmt(r.sd, 3)}</td>
+        <td class="num">${skip ? "—" : (r.memBytes / 1024).toFixed(2)}</td>
+        <td class="num">${skip ? "—" : fmtInt(r.ops)}</td>
+        <td><span class="pill ${skip ? "skip" : "true"}">${r.status}</span></td>
+      </tr>`;
+          })
+          .join("");
+      }
+
+      $("#fP").addEventListener("change", renderSummaryTable);
+      $("#fN").addEventListener("change", renderSummaryTable);
+
+      // Drag-and-drop CSV loader
+      const drop = $("#drop");
+      const csvInput = $("#csvFile");
+      drop.addEventListener("click", () => csvInput.click());
+      ["dragenter", "dragover"].forEach((ev) =>
+        drop.addEventListener(ev, (e) => {
+          e.preventDefault();
+          drop.classList.add("over");
+        }),
+      );
+      ["dragleave", "drop"].forEach((ev) =>
+        drop.addEventListener(ev, (e) => {
+          e.preventDefault();
+          drop.classList.remove("over");
+        }),
+      );
+      drop.addEventListener("drop", (e) => {
+        const file = e.dataTransfer.files[0];
+        if (file) readCSVFile(file);
+      });
+      csvInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (file) readCSVFile(file);
+      });
+      function readCSVFile(file) {
+        const reader = new FileReader();
+        reader.onload = () =>
+          loadBenchmarkCSV(reader.result, `Loaded ${file.name}`);
+        reader.readAsText(file);
+      }
+
+      /* ============================================================
+   5. Decision Matrix (FIXED: sum(weight * rating) / 5, max 1.00)
+   ============================================================ */
+      const DEFAULT_CRITERIA = [
+        {
+          id: "exec",
+          name: "Execution efficiency",
+          basis: "Random & sorted speed (N=10K, 100K)",
+          weight: 0.3,
+          LinkedList: 1,
+          SortedVector: 3,
+          HashSet: 4,
+        },
+        {
+          id: "mem",
+          name: "Memory efficiency",
+          basis: "Analytical bytes at N=10,000",
+          weight: 0.2,
+          LinkedList: 4,
+          SortedVector: 5,
+          HashSet: 2,
+        },
+        {
+          id: "scale",
+          name: "Scalability",
+          basis: "Growth rate up to N=100,000",
+          weight: 0.2,
+          LinkedList: 1,
+          SortedVector: 2,
+          HashSet: 4,
+        },
+        {
+          id: "suit",
+          name: "Requirement suitability",
+          basis: "Fast lookup, enroll & drop",
+          weight: 0.2,
+          LinkedList: 1,
+          SortedVector: 3,
+          HashSet: 5,
+        },
+        {
+          id: "comp",
+          name: "Implementation complexity",
+          basis: "Code length & edge-case handling",
+          weight: 0.1,
+          LinkedList: 5,
+          SortedVector: 4,
+          HashSet: 3,
+        },
+      ];
+
+      let criteria = JSON.parse(JSON.stringify(DEFAULT_CRITERIA));
+
+      function computeScores() {
+        const totals = { LinkedList: 0, SortedVector: 0, HashSet: 0 };
+        for (const c of criteria) {
+          for (const s of STRUCTS) {
+            totals[s] += c.weight * c[s];
+          }
+        }
+        // CRITICAL FIX: Divide by 5 so maximum weighted score is 1.00
+        for (const s of STRUCTS) totals[s] = totals[s] / 5;
+        return totals;
+      }
+
+      function renderDecision() {
+        $("#decBody").innerHTML = criteria
+          .map(
+            (c, idx) => `
+    <tr>
+      <td><b>${c.name}</b></td>
+      <td class="note">${c.basis}</td>
+      <td class="num">${Math.round(c.weight * 100)}%</td>
+      ${STRUCTS.map(
+        (s) => `
+        <td class="num">
+          <input class="score" type="number" min="1" max="5" step="1" data-idx="${idx}" data-s="${s}" value="${c[s]}">
+        </td>`,
+      ).join("")}
+    </tr>`,
+          )
+          .join("");
+
+        const totals = computeScores();
+        const maxScore = Math.max(...Object.values(totals));
+
+        $("#decFoot").innerHTML = `
+    <tr style="font-weight:700;background:#f8fafc">
+      <td colspan="2">Weighted score (sum / 5, max 1.00)</td>
+      <td class="num">100%</td>
+      ${STRUCTS.map((s) => `<td class="num">${totals[s].toFixed(2)}</td>`).join("")}
+    </tr>`;
+
+        $("#decCards").innerHTML = STRUCTS.map((s) => {
+          const isWin = Math.abs(totals[s] - maxScore) < 1e-9;
+          return `
+      <div class="card ${isWin ? "winner" : ""}">
+        <div class="row between" style="align-items:center">
+          <div class="chip"><span class="dot" style="background:${META[s].color}"></span>${META[s].label}</div>
+          ${isWin ? '<span class="pill true">Winner</span>' : ""}
+        </div>
+        <div class="score-big">${totals[s].toFixed(2)} <span style="font-size:14px;color:var(--muted);font-weight:500">/ 1.00</span></div>
+        <div class="bar"><span style="width:${(totals[s] * 100).toFixed(1)}%;background:${META[s].color}"></span></div>
+      </div>`;
+        }).join("");
+
+        $$("#decBody input.score").forEach((inp) => {
+          inp.addEventListener("input", () => {
+            const idx = parseInt(inp.dataset.idx, 10);
+            const s = inp.dataset.s;
+            const val = Math.min(5, Math.max(1, parseInt(inp.value, 10) || 1));
+            criteria[idx][s] = val;
+            renderDecision();
+          });
+        });
+      }
+
+      $("#autoFill").addEventListener("click", () => {
+        // Rank execution time at N=10,000 Random (lower is better -> 5, 3, 1)
+        const execData = STRUCTS.map((s) => ({
+          s,
+          v: findRow(s, 10000, "Random")?.mean ?? Infinity,
+        })).sort((a, b) => a.v - b.v);
+        const execScores = [5, 3, 1];
+        execData.forEach((d, i) => (criteria[0][d.s] = execScores[i]));
+
+        // Rank memory at N=10,000 Random (lower is better -> 5, 3, 1)
+        const memData = STRUCTS.map((s) => ({
+          s,
+          v: findRow(s, 10000, "Random")?.memBytes ?? Infinity,
+        })).sort((a, b) => a.v - b.v);
+        const memScores = [5, 3, 1];
+        memData.forEach((d, i) => (criteria[1][d.s] = memScores[i]));
+
+        renderDecision();
+      });
+
+      $("#resetDec").addEventListener("click", () => {
+        criteria = JSON.parse(JSON.stringify(DEFAULT_CRITERIA));
+        renderDecision();
+      });
+
+      /* Initialize */
+      loadBenchmarkCSV(
+        EMBEDDED_CSV,
+        "Embedded Windows 10 laptop data (Project11_Report.pdf · g++ 6.3.0 MinGW · 5 trials)",
+      );
+      renderDecision();
+    </script>
+  </body>
+</html>
